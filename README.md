@@ -1,5 +1,7 @@
 # deepseek-hardness
 
+**English** | [中文](README.zh-CN.md)
+
 ORCA-based redox-potential and chemical-hardness workflow for organic molecules. It is packaged both as a reusable agent skill (`SKILL.md`) and as an installable Python command (`deepseek-hardness`).
 
 For one molecule given as an XYZ of the neutral/parent state, it computes three electronic states — parent P, radical anion P⁻, radical cation P⁺ — each via PBE0-D4/def2-SVP/SMD optimization + frequencies followed by a PBE0-D4/def2-TZVPP/SMD single point, and assembles:
