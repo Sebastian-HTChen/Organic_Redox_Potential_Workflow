@@ -1,0 +1,51 @@
+# TEMPLATE - matched 0H+/1e- reference-reaction calibration.
+# Every null must be replaced with independently sourced, scientifically
+# compatible data; the file is rejected while placeholders remain.
+#
+#   E_target = E_ref(exp, V vs SHE) + (dG_ref - dG_target) / F
+#   dG = G(reduced) - G(oxidized), electron excluded, same method/solvent/T.
+#
+# Choose a reference couple of the same reaction type (e.g. a neutral/radical-
+# anion couple to calibrate reduction_couple) whose
+# experimental potential in the same solvent is well established.
+temperature_K: 298.15
+solvent: water
+molecular_standard_state: "ORCA ideal-gas thermochemistry at 1 atm with SMD electronic solvation"
+
+methods:
+  optimization_frequency: {functional: PBE0-D4, basis_set: def2-SVP}
+  single_point: {functional: PBE0-D4, basis_set: def2-TZVPP}
+
+resources:
+  cpu_cores: 4
+  max_memory_mb_per_process: 2000
+  max_parallel_calculations: 1
+  max_retries: 1
+  execution_timeout_seconds: 14400
+
+orca:
+  minimum_version: "6.0.0"
+
+electrode_reference:
+  convention: reference_reaction
+  applies_to:                     # reactions this reference may calibrate
+    - reduction_couple
+  protons: 0                      # must be 0
+  electrons: 1                    # must be 1
+  reference_couple: null          # e.g. "<reference molecule> / <its radical anion>"
+  # Option A (recommended): take dG_ref from a completed `redoxcalc molecule`
+  # run of the reference molecule. Method, solvent, temperature, standard state
+  # and ORCA version are checked automatically. Path is relative to this file.
+  delta_g_from_results:
+    results_json: null            # e.g. ../results/REF/molecule_redox_results.json
+    reaction: reduction_couple
+  # Option B: give the value directly (remove delta_g_from_results above):
+  # delta_g_kJ_mol: null
+  # delta_g_source: null
+  delta_g_uncertainty_kJ_mol: null
+  experimental_potential_V_vs_SHE: null
+  experimental_potential_uncertainty_V: null
+  experimental_potential_source: null   # full literature citation
+  solvent: water
+  temperature_K: 298.15
+  molecular_standard_state: "ORCA ideal-gas thermochemistry at 1 atm with SMD electronic solvation"

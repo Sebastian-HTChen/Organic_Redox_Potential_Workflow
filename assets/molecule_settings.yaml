@@ -1,0 +1,37 @@
+# Settings for `redoxcalc molecule` (one-electron charge-state workflow).
+# ORCA is located from orca.executable, the ORCA_EXE or ORCA_DIR environment
+# variables, or PATH. No ORCA job starts until the printed plan is accepted.
+temperature_K: 298.15
+solvent: water
+# Label for the Gibbs-energy convention. A reference_reaction reference must
+# declare exactly the same text.
+molecular_standard_state: "ORCA ideal-gas thermochemistry at 1 atm with SMD electronic solvation"
+
+methods:
+  optimization_frequency:        # geometry optimization + harmonic frequencies
+    functional: PBE0-D4
+    basis_set: def2-SVP
+  single_point:                  # higher-level single point on the optimized geometry
+    functional: PBE0-D4
+    basis_set: def2-TZVPP
+
+resources:
+  cpu_cores: 4                   # total cores; split between parallel states
+  max_memory_mb_per_process: 2000   # ORCA %maxcore (MB per core)
+  max_parallel_calculations: 1   # 1 or 2 states at a time
+  max_retries: 1                 # extra attempts after a failed stage
+  execution_timeout_seconds: 14400  # per ORCA stage (4 h)
+
+orca:
+  minimum_version: "6.0.0"
+  # executable: "D:/ORCA/orca.exe"
+
+# Warn when an open-shell <S**2> exceeds S(S+1) by more than this amount.
+spin_contamination_tolerance: 0.10
+
+# No electrode reference: the workflow reports state Gibbs energies and the two
+# 0H+/1e- reaction free energies, and states that absolute redox potentials
+# cannot yet be calculated. See molecule_reference_settings_template.yaml and
+# molecule_absolute_she_template.yaml for the two supported reference methods.
+electrode_reference:
+  convention: none

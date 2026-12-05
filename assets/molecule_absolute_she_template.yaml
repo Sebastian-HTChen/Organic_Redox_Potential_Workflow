@@ -1,0 +1,42 @@
+# TEMPLATE - absolute-SHE convention for 0H+/1e- reductions.
+# Every null must be replaced with sourced values; the file is rejected while
+# placeholders remain.
+#
+#   E_target = -(dG_target - G(e-)) / F - E_abs(SHE)
+#
+# E_abs(SHE) and G(e-) MUST come from the same thermodynamic convention
+# (e.g. the electron treated with Fermi-Dirac or Boltzmann statistics, gas-phase
+# electron reference). Cite both. No default values are provided.
+temperature_K: 298.15
+solvent: water
+molecular_standard_state: "ORCA ideal-gas thermochemistry at 1 atm with SMD electronic solvation"
+
+methods:
+  optimization_frequency: {functional: PBE0-D4, basis_set: def2-SVP}
+  single_point: {functional: PBE0-D4, basis_set: def2-TZVPP}
+
+resources:
+  cpu_cores: 4
+  max_memory_mb_per_process: 2000
+  max_parallel_calculations: 1
+  max_retries: 1
+  execution_timeout_seconds: 14400
+
+orca:
+  minimum_version: "6.0.0"
+
+electrode_reference:
+  convention: absolute_she
+  applies_to:
+    - reduction_couple
+    - oxidation_couple
+  protons: 0
+  electrons: 1
+  absolute_she_potential_V: null          # signed SHE electrode potential vs vacuum, V
+  absolute_she_uncertainty_V: null
+  absolute_she_source: null
+  absolute_she_sign_convention: electrode_potential_vs_vacuum
+  electron_gibbs_energy_kJ_mol: null      # G(e-) in the SAME convention as above
+  electron_convention_source: null
+  solvent: water
+  temperature_K: 298.15
